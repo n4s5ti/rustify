@@ -75,6 +75,11 @@ fn main() -> iced::Result {
         size: iced::Size::new(1180., 806.),
         min_size: Some(iced::Size::new(1060., 720.)),
         icon: window_icon(),
+        #[cfg(target_os = "linux")]
+        platform_specific: iced::window::settings::PlatformSpecific {
+            application_id: "rustify".into(),
+            ..Default::default()
+        },
         ..Default::default()
     })
     .run()
